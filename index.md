@@ -35,11 +35,10 @@ LearnArtifact ──0:N──▶ Artifact（办公云，可选 artifact_ref）
 - `Class.status` 三态 `recruiting → running → closed`，只进不退、逐级迁移；同状态重试视为幂等，回退或跳级返回 409 并附当前状态。
 - 同一班级同一学员重复报名返回既有记录且 `created=false`；非 `recruiting` 班级报名返回 409。
 - `quota` 首期为自由文案字符串，不推导名额数字，也不做名额校验。
-- 旧 `Completion` × `Schedule` + `Task` 模型冻结，新实现不得引用；待旧接口下线后移除。
+- 旧的 `Completion`、`Schedule`、`Task` 模型与接口已随学习云收口移除，不再保留。
 
 ## 文档结构
 
 - `class/`：`class.md`（Class）、`enrollment.md`（Enrollment）
-- `learner/`：`learner.md`（Learner）；`completion.md` 冻结
+- `learner/`：`learner.md`（Learner）
 - `artifact/`：`learn-artifact.md`（LearnArtifact）
-- `schedule/`：`schedule.md`、`task.md` 冻结
