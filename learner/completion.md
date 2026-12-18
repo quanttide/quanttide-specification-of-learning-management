@@ -1,5 +1,7 @@
 # Completion（完成记录）
 
+状态：冻结（待下线）。旧 Completion × Schedule + Task 模型不再作为新实现依据。
+
 Learner 沿 Schedule 完成 Task 的通过记录，Task 的验收判定写在其自身描述中，此处只记状态。属标准实体层（quanttide-learn-toolkit 承载，JSON 契约定义，已由学习云 provider 实现）。
 
 ## 字段

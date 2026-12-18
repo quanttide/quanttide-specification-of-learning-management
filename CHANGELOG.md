@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- 新增 Class、Enrollment、LearnArtifact 实体定义，写明 Class 字段归属、状态迁移与报名幂等口径
+- Learner 收拢为学习云学习者主体：`user_id` 对齐 qtcloud-auth `sub`
+
+### Changed
+
+- 领域模型从 Learner × Completion + Schedule + Task 切换为 Class、Enrollment、Learner、LearnArtifact
+- `Completion`、`Schedule`、`Task` 标记冻结，待旧接口下线后移除
+
 ## [0.1.0] - 2026-08-31
 
 ### Added

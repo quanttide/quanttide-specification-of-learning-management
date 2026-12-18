@@ -1,5 +1,7 @@
 # Schedule（学习路径）
 
+状态：冻结（待下线）。旧 Completion × Schedule + Task 模型不再作为新实现依据。
+
 学习管理体系的核心领域模型——Task 的有序集合，探路者—跟随者结构的枢纽。属核心领域模型层（quanttide-learn-toolkit 承载，JSON 契约定义，设计完成未落码）。
 
 ## 字段
