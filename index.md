@@ -8,7 +8,7 @@
 
 ### Class（班级）
 
-学习班级：教学组织与招生的核心对象。`id`、`course`、`name`、`status`、`start`、`quota`、`window`、`apply` 归学习云；`signup`、`note`、`sections` 等展示投影留在 qtclass，由班级 id 关联。
+学习班级：教学组织与招生的核心对象。`id`、`course`、`name`、`status`、`start`、`quota`、`window`、`apply` 归学习云；`signup`、`note`、`sections` 等展示投影随班级实体（学习云 Class），由班级 id 关联。
 
 ### Enrollment（报名）
 

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Class 新增展示投影字段 `signup` / `note` / `sections`（原 qtclass 侧车归位学习云 Class）；同步 JSON 示例与归属边界
 - 新增 Class、Enrollment、LearnArtifact 实体定义，写明 Class 字段归属、状态迁移与报名幂等口径
 - Learner 收拢为学习云学习者主体：`user_id` 对齐 qtcloud-auth `sub`；补充展示字段 `name`、`badge`、`note`
 - LearnArtifact 补充 `class_name` 展示名，服务作品合集按班级展示
