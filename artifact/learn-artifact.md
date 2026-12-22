@@ -13,11 +13,17 @@
 - `state`: 必选，状态文案（已完成 / 进行中 / 已同步 / 已收录 / 已封版 / 配套材料）。
 - `url`: 必选，作品地址。
 - `action`: 可选，链接文案（如“打开作品 →”）。
-- `artifact_ref`: 可选，→ 办公云 Artifact.id。
+- `artifact_refs`: 可选，办公云 `Artifact.id` 列表。
+
+`artifact_refs` 记录一个学习成果关联的办公产物，写入时去重并按给定顺序保存，空列表等价于无关联。该字段原为单值 `artifact_ref`，存量数据迁移为一元列表后废弃单值字段。
 
 ## 与办公云的关系
 
-LearnArtifact 属于学习领域，只引用办公领域的 Artifact，不拥有或复制 Artifact 实体；一个学习作品可关联多个办公产物。
+LearnArtifact 属于学习领域，只引用办公领域的 Artifact，不拥有或复制 Artifact 实体；一个学习成果可关联 0 到多个办公产物，例如文档、代码仓库与演示材料。
+
+若将来需要区分产物角色，`artifact_refs` 的元素升级为含 `ref` 与 `role` 的对象，并保留字符串简写作兼容，不在本期引入。
+
+`artifact_refs` 只对管理员可见，匿名公开读不下发办公云实体引用。
 
 ## JSON 示例
 
@@ -32,6 +38,6 @@ LearnArtifact 属于学习领域，只引用办公领域的 Artifact，不拥有
   "state": "已完成",
   "url": "https://example.com/works/chuanchuan",
   "action": "打开作品 →",
-  "artifact_ref": "artifact-office-1"
+  "artifact_refs": ["artifact-office-1", "artifact-office-2"]
 }
 ```

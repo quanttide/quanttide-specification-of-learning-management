@@ -8,10 +8,16 @@
 - 新增 Class、Enrollment、LearnArtifact 实体定义，写明 Class 字段归属、状态迁移与报名幂等口径
 - Learner 收拢为学习云学习者主体：`user_id` 对齐 qtcloud-auth `sub`；补充展示字段 `name`、`badge`、`note`
 - LearnArtifact 补充 `class_name` 展示名，服务作品合集按班级展示
+- Learner 新增 `bio` 公开展示介绍，`note` 收为内部备注；公开学员卡投影定为 `id`、`name`、`badge`、`bio`
+- LearnArtifact 以 `artifact_refs` 支持关联多个办公产物，单值 `artifact_ref` 迁移后废弃
+- 补充班级与学习者的删除保护口径：存在报名、课时完成度或学生作品依赖时禁止物理删除
 
 ### Changed
 
 - 领域模型从 Learner × Completion + Schedule + Task 切换为 Class、Enrollment、Learner、LearnArtifact
+- `Enrollment.username` 由必选改为可为空，报名成立以身份认证为依据
+- 明确 `Learner.user_id` 非空时与学习者一一对应，写入冲突返回 409；历史学习者允许先建档后绑定
+- 明确课时完成度为完成事实记录，`lesson_slug` 视为不透明标识，课程内容与版本归课程云
 
 ### Removed
 
